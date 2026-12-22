@@ -24,3 +24,10 @@ No install. Double-click and play. If Windows shows an "unknown app" warning, cl
 The EXE is a small open-source launcher (see `main.go`) that opens the embedded game. No install, no internet needed, nothing else runs.
 
 Made by rudra.
+
+## System Requirements
+- OS: Windows 10/11 (64-bit recommended)
+- Processor: Intel Core i5-2500K / AMD FX-6300 or better (Ryzen 5 / Intel i3 12th gen recommended)
+- Memory: 8 GB RAM
+- Graphics: NVIDIA GeForce GTX 770 / AMD Radeon R9 280 minimum, RTX 3060 recommended
+- Storage: 100 MB available space
