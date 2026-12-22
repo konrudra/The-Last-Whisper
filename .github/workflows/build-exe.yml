@@ -22,5 +22,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0 --yes --cleanup-tag || true
-          gh release create v1.0 The-Last-Whisper-Windows-x64.exe The-Last-Whisper-Windows-x86.exe The-Last-Whisper-Windows-ARM64.exe --title "THE LAST WHISPER v1.0" --notes "Publisher: rudra. Download the EXE for your PC (x64 for most PCs), double-click and play. No install. If Windows shows unknown app, click More info then Run anyway. Clean open-source launcher, no virus."
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest The-Last-Whisper-Windows-x64.exe The-Last-Whisper-Windows-x86.exe The-Last-Whisper-Windows-ARM64.exe --title "THE LAST WHISPER" --notes "Publisher: rudra. Download the EXE for your PC (x64 for most PCs), double-click and play. No install. If Windows shows unknown app, click More info then Run anyway. Clean open-source launcher, no virus."
