@@ -1,0 +1,26 @@
+name: Build EXE
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Build EXEs
+        run: |
+          cp index.html game.html
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -o The-Last-Whisper-Windows-x64.exe .
+          GOOS=windows GOARCH=386 CGO_ENABLED=0 go build -ldflags="-s -w" -o The-Last-Whisper-Windows-x86.exe .
+          GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build -ldflags="-s -w" -o The-Last-Whisper-Windows-ARM64.exe .
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.0 --yes --cleanup-tag || true
+          gh release create v1.0 The-Last-Whisper-Windows-x64.exe The-Last-Whisper-Windows-x86.exe The-Last-Whisper-Windows-ARM64.exe --title "THE LAST WHISPER v1.0" --notes "Publisher: rudra. Download the EXE for your PC (x64 for most PCs), double-click and play. No install. If Windows shows unknown app, click More info then Run anyway. Clean open-source launcher, no virus."
